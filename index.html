@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="66 cards to paste into any AI chat, inspired by Oblique Strategies. Instructions that steer an AI away from the obvious.">
+<meta property="og:title" content="Oblique Sessions">
+<meta property="og:description" content="Instructions that steer an AI away from the obvious. 66 cards to paste into any AI chat.">
+<meta property="og:type" content="website">
+<script>try{var l=localStorage.getItem("os-look");if(l!=="dark"&&l!=="light")l=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.look=l}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Oblique Sessions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
+<style>
+/* Layout: v1. Method on the left, deck choice, card and controls on the right, sharing one bottom line with equal top and bottom margins.
+   Styling: Swiss. White paper, black hairlines, Helvetica, small grey tags top right, label/value pairs bottom left. One committed white look. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #000000;
+  --mute: #6F6F6F;
+  --soft: #3A3A3A;
+  --wash: #F3F3F3;
+  --hair: #E4E4E4;
+  --dis-ink: #B5B5B5;
+  --dis-line: #DADADA;
+  --primary-hover: #1E1E1E;
+  --scrim: rgba(255,255,255,.86);
+  --font: "Helvetica Neue", Helvetica, "Inter Tight", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+/* Dark: reversed, white on black */
+:root[data-look="dark"] {
+  --paper: #000000; --ink: #FFFFFF; --mute: #9A9A9A; --soft: #D4D4D4; --wash: #161616; --hair: #2A2A2A;
+  --dis-ink: #4D4D4D; --dis-line: #2E2E2E; --primary-hover: #E2E2E2; --scrim: rgba(0,0,0,.86);
+  color-scheme: dark;
+}
+body { transition: background 200ms, color 200ms; }
+html, body { height: 100%; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button { font: inherit; color: inherit; }
+p { margin: 0; }
+svg.g { display: none; }
+
+.label { font-size: 0.6875rem; color: var(--mute); margin: 0; }
+.tag { font-size: 0.6875rem; color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
+.c-title { font-size: 0.9375rem; line-height: 1.25; }
+.kv { font-size: 0.75rem; line-height: 1.35; }
+.kv .k { display: block; color: var(--mute); }
+
+.app { height: 100%; display: grid; grid-template-columns: minmax(400px, 1fr) minmax(0, 1.12fr); }
+
+/* LEFT */
+.method {
+  border-right: 1px solid var(--ink);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: clamp(20px, 4vh, 40px);
+  overflow-y: auto; min-height: 0; display: flex; align-items: flex-end;
+}
+.method-inner { width: 100%; max-width: 620px; margin-inline: auto; padding-inline: clamp(0px, 2vw, 28px); display: flex; flex-direction: column; gap: clamp(18px, 3vh, 28px); }
+.mark { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.wordmark { font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.mtoggle { display: none; }
+.mark-right { display: inline-flex; align-items: center; gap: 14px; }
+.method-link { background: none; border: 0; padding: 0; cursor: pointer; font-size: 0.8125rem; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.method-link:hover { text-decoration-thickness: 2px; }
+.more-inline { display: none; }
+.method-link, .more-inline { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; }
+.look-btn { display: inline-grid; place-items: center; width: 28px; height: 28px; margin: -6px -6px -6px 0; background: none; border: 0; color: var(--ink); padding: 0; cursor: pointer; }
+@media (hover: hover) { .look-btn:hover { opacity: .6; } }
+.look-btn i { width: 12px; height: 12px; border: 1.5px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+#look-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.method-body { display: flex; flex-direction: column; gap: clamp(18px, 3vh, 28px); }
+.method-inner { container-type: inline-size; }
+.method h1 { font-weight: 400; font-size: clamp(1.6rem, min(7.4cqw, 5.9vh), 3.35rem); white-space: nowrap; line-height: 0.98; letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
+.lede { margin: 14px 0 0; color: var(--soft); font-size: 0.9375rem; line-height: 1.5; max-width: 64ch; }
+.more { margin-top: 12px; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-size: 0.8125rem; text-align: left; }
+.block { display: grid; gap: 0; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; padding: 7px 0; border-bottom: 1px solid var(--hair); color: var(--soft); line-height: 1.45; }
+.steps li::before { content: counter(s, decimal-leading-zero); font-size: 0.6875rem; color: var(--mute); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.steps b { font-weight: 500; color: var(--ink); }
+.options { display: grid; }
+.tip { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--hair); color: var(--soft); line-height: 1.45; }
+.tip b { color: var(--ink); font-weight: 500; }
+.opt-card { display: grid; grid-template-columns: auto 1fr; gap: 10px; cursor: pointer; }
+.opt-card input { appearance: none; -webkit-appearance: none; width: 12px; height: 12px; margin: 3px 0 0; border: 1px solid var(--ink); background: var(--paper); cursor: pointer; }
+.opt-card input:checked { background: var(--ink); }
+.opt-state { font-size: 0.6875rem; color: var(--mute); margin-left: 6px; }
+.opt-card:has(input:checked) .opt-state { color: var(--ink); }
+
+/* RIGHT */
+.tablepane {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: clamp(20px, 4vh, 40px);
+  min-height: 0; overflow-y: auto; display: flex;
+}
+.table { width: 100%; max-width: 700px; margin-inline: auto; padding-inline: clamp(0px, 2.5vw, 32px); display: grid; align-content: end; gap: clamp(16px, 2.6vh, 22px); min-height: 0; }
+.choose { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.choose .label { color: var(--ink); font-size: 0.9375rem; }
+
+.decks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--ink); border: 1px solid var(--ink); padding: 0; margin: 0; }
+.decks legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.deck { position: relative; display: grid; }
+.deck input { position: absolute; opacity: 0; pointer-events: none; }
+.deck label { background: var(--paper); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; gap: 0 12px; padding: 10px 12px 11px; cursor: pointer; min-height: 104px; transition: background 120ms; }
+.deck label:hover { background: var(--wash); }
+.d-title { font-size: 0.9375rem; line-height: 1.25; }
+.d-count { grid-column: 1; font-size: 0.9375rem; line-height: 1.25; }
+.d-count::after { content: " cards"; }
+.d-sel { grid-column: 2; grid-row: 1; display: inline-flex; gap: 6px; align-items: center; font-size: 0.6875rem; color: var(--mute); }
+.box { width: 10px; height: 10px; border: 1px solid var(--ink); display: inline-block; }
+.d-when { grid-column: 1 / -1; align-self: end; margin-top: 14px; font-size: 0.75rem; line-height: 1.35; max-width: 34ch; }
+.d-when::before { content: "Use when:"; display: block; color: var(--mute); }
+.deck input:checked + label { background: var(--wash); }
+.deck input:checked + label .box { background: var(--ink); }
+.deck input:checked + label .d-sel::before { content: "Selected"; }
+.deck input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: -4px; }
+.d-selected { display: none; }
+
+.card-slot { min-width: 0; }
+.card {
+  width: min(100%, max(360px, calc((100vh - 330px) * 7 / 4.2)));
+  aspect-ratio: 7 / 4.2;
+  border: 1px solid var(--ink); background: var(--paper);
+  padding: 10px 12px 11px;
+  display: grid; grid-template-rows: auto 1fr auto; gap: 12px;
+  container-type: inline-size;
+}
+.card-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.card-kind { font-size: 0.9375rem; line-height: 1.25; white-space: pre-line; }
+.card-text { align-self: center; margin: 0; padding: 0 clamp(0px, 3cqw, 28px); font-weight: 400; font-size: clamp(1.25rem, 5.2cqw, 2.9rem); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; max-width: 21ch; min-width: 0; }
+.card-text.deal { animation: deal 300ms cubic-bezier(.2,.8,.2,1); }
+@keyframes deal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card-text.deal { animation: none; } }
+.card-foot { display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+
+.controls { display: grid; gap: 14px; }
+.progress { display: flex; align-items: center; gap: 14px; }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; flex: 1; min-width: 0; }
+.dots i { width: 7px; height: 7px; border: 1px solid var(--ink); }
+.dots i.on { background: var(--ink); }
+.count { font-size: 0.6875rem; color: var(--mute); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { font-size: 0.8125rem; padding: 11px 18px; cursor: pointer; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); transition: background 120ms; }
+.btn:hover:not(:disabled) { background: var(--wash); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover { background: var(--primary-hover); }
+.btn:disabled { opacity: .3; cursor: default; }
+.btn.text { border: 0; padding: 11px 4px; text-decoration: underline; text-underline-offset: 3px; background: none; }
+.kbd { margin-left: auto; font-size: 0.6875rem; color: var(--mute); white-space: nowrap; }
+.kbd span { color: var(--ink); }
+
+@media (min-width: 900px) { body { overflow: hidden; } }
+@media (hover: none) { .kbd { display: none; } }
+
+.touchhint { display: none; }
+button, label, .card { touch-action: manipulation; -webkit-tap-highlight-color: rgba(127,127,127,.12); }
+
+/* Phones and small tablets: card first, method folded away, controls pinned to the bottom within thumb reach */
+@media (max-width: 899px) {
+  html, body { height: auto; }
+  .app { display: flex; flex-direction: column; height: auto; }
+  .method { border-right: 0; border-bottom: 1px solid var(--ink); padding-block: 12px; overflow: visible; }
+  .method-inner { max-width: none; padding-inline: 0; gap: 16px; }
+  .mark { align-items: center; }
+  .mtoggle { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.875rem; color: var(--ink); background: none; border: 1px solid var(--ink); padding: 0 14px; cursor: pointer; }
+  .method-body { display: none; }
+  .method.open .method-body { display: flex; padding-bottom: 12px; }
+  .mark-right { gap: 12px; }
+  .wordmark { font-size: 0.8125rem; letter-spacing: 0.05em; white-space: nowrap; }
+  .method-link { font-size: 0.8125rem; min-height: 40px; }
+  .look-btn { width: 40px; height: 40px; margin: 0 -8px 0 -4px; }
+  .look-btn i { width: 14px; height: 14px; }
+  .mtoggle { white-space: nowrap; font-size: 0.8125rem !important; padding: 0 12px !important; }
+  .app { min-height: 100vh; min-height: 100dvh; }
+  .tablepane { overflow: visible; padding-block: 18px 0; flex: 1; }
+  .table { padding-inline: 0; gap: 14px; align-content: stretch; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .card-slot { display: flex; flex-direction: column; }
+  .card { flex: 1; }
+  .deck label { min-height: 92px; padding: 12px; }
+  .card { width: 100%; aspect-ratio: auto; min-height: 300px; padding: 12px; }
+  .card-text { font-size: clamp(1.5rem, 6.4vw, 2.1rem); padding: 0; max-width: none; }
+  .touchhint { display: block; margin-top: 8px; font-size: 0.75rem; color: var(--mute); }
+  @media (hover: hover) { .touchhint { display: none; } }
+
+  /* Sticky control bar */
+  .controls {
+    position: sticky; bottom: 0; z-index: 5; background: var(--paper); border-top: 1px solid var(--ink);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "prog prog resh" "back draw copy"; gap: 8px; align-items: center;
+  }
+  .actions { display: contents; }
+  .progress { grid-area: prog; }
+  .dots { display: none; }
+  .count { font-size: 0.75rem; }
+  #reshuffle { grid-area: resh; padding: 6px 0; font-size: 0.8125rem; }
+  #prev { grid-area: back; }
+  #draw { grid-area: draw; }
+  #copy { grid-area: copy; }
+  .controls .btn:not(.text) { min-height: 48px; padding: 0 16px; font-size: 0.875rem; }
+  .kbd { display: none; }
+  .toast { bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 440px) {
+  .method-link { display: none; }
+  .more-inline { display: inline; }
+}
+@media (max-width: 560px) {
+  .d-when { display: none; }
+  .deck label { min-height: 0; padding: 12px; }
+  .d-selected { display: block; margin-top: 8px; font-size: 0.8125rem; color: var(--soft); }
+}
+
+/* Dialog */
+.scrim { position: fixed; inset: 0; background: var(--scrim); display: grid; place-items: center; z-index: 50;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.dialog { background: var(--paper); width: min(680px, 100%); max-height: 100%; overflow-y: auto; border: 1px solid var(--ink); box-shadow: 0 20px 60px -30px rgba(0,0,0,.35); }
+.dialog-head { position: sticky; top: 0; background: var(--paper); display: flex; justify-content: space-between; align-items: end; gap: 12px; padding: 16px 20px 12px; border-bottom: 1px solid var(--ink); }
+.dialog-head h2 { font-weight: 400; font-size: 2.1rem; line-height: 1; letter-spacing: -0.03em; margin: 0; }
+.close { background: none; border: 1px solid var(--ink); padding: 6px 12px; cursor: pointer; font-size: 0.8125rem; }
+.close:hover { background: var(--ink); color: var(--paper); }
+.dialog-body { padding: 18px 20px 26px; display: grid; gap: 22px; }
+.dialog-body section { display: grid; gap: 8px; }
+.dialog-body section > .label { color: var(--ink); font-size: 0.9375rem; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
+.dialog-body p { color: var(--soft); line-height: 1.55; max-width: 64ch; }
+.dialog-body ul { margin: 0; padding: 0; list-style: none; }
+.dialog-body li b { font-weight: 500; color: var(--ink); }
+.dialog-body li { padding: 6px 0; border-bottom: 1px solid var(--hair); color: var(--soft); line-height: 1.45; }
+.when-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--ink); border: 1px solid var(--ink); }
+.when-grid div { background: var(--paper); padding: 10px 12px 12px; color: var(--soft); line-height: 1.5; display: grid; gap: 6px; align-content: start; }
+.when-grid b { font-weight: 400; color: var(--ink); font-size: 0.9375rem; }
+.ex { border: 1px solid var(--ink); }
+.ex .line { display: grid; grid-template-columns: 7rem 1fr; gap: 12px; padding: 9px 12px; line-height: 1.45; }
+.ex .line + .line { border-top: 1px solid var(--hair); }
+.ex .who { font-size: 0.6875rem; color: var(--mute); padding-top: 2px; }
+.ex .played { font-size: 1.2rem; line-height: 1.15; letter-spacing: -0.02em; }
+@media (max-width: 560px) {
+  .when-grid { grid-template-columns: 1fr; } .ex .line { grid-template-columns: 1fr; gap: 2px; }
+  .scrim { padding: 0; place-items: stretch; }
+  .dialog { width: 100%; height: 100%; max-height: none; border: 0; box-shadow: none; }
+  .dialog-head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  .close { min-height: 40px; padding: 0 14px; }
+}
+
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--paper); font-size: 0.75rem; padding: 8px 12px; opacity: 0; transition: opacity 160ms; pointer-events: none; max-width: calc(100vw - 32px); z-index: 60; }
+.toast.show { opacity: 1; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="g-mark" viewBox="0 0 24 24"><rect x="3.75" y="3.75" width="16.5" height="16.5"/><path d="M3.75 20.25 20.25 3.75"/></symbol>
+    <symbol id="g-open" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/></symbol>
+    <symbol id="g-mid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M3 21 21 3"/></symbol>
+    <symbol id="g-back" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+    <symbol id="g-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="g-close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  </defs>
+</svg>
+
+</head>
+<body>
+<div class="app">
+  <aside class="method" id="method" aria-label="How it works">
+    <div class="method-inner">
+      <div class="mark">
+        <span class="wordmark">Oblique Sessions</span>
+ <span class="mark-right">
+          <button class="method-link" id="open-about" type="button" aria-haspopup="dialog">The Method</button>
+          <button class="look-btn" id="look" type="button" aria-pressed="false"><i aria-hidden="true"></i><span id="look-label">Dark</span></button>
+        <button class="mtoggle" id="mtoggle" type="button" aria-expanded="false" aria-controls="method-body">How it works</button>
+        </span>
+      </div>
+      <div class="method-body" id="method-body">
+        <div>
+          <h1>Instructions that steer an<br>AI away from the obvious.</h1>
+          <p class="lede">66 cards to paste into any AI chat, inspired by the Oblique Strategies deck Brian Eno and Peter Schmidt made for stuck artists in 1975. AI models drift towards the most likely answer. A specific, sideways instruction knocks them out of the groove.</p>
+          <button class="more more-inline" id="open-about-2" type="button" aria-haspopup="dialog">The Method</button>
+        </div>
+        <div class="block">
+          <div class="c-head"><p class="c-title">How to use it</p><span class="tag">02</span></div>
+          <ol class="steps">
+            <li><span><b>Choose where you are.</b> Opener for a fresh chat, Mid-session when one has gone flat.</span></li>
+            <li><span><b>Draw, don't choose.</b> Picking the card you like defeats the point.</span></li>
+            <li><span><b>Copy and paste it in</b> after describing your task, or send it as your next message.</span></li>
+            <li><span><b>Draw again if it misses.</b> Not every card lands on every problem.</span></li>
+            <li><span><b>Experiment and play.</b> Stack two cards, bend one to fit, try the same card on a different model. There are no wrong moves.</span></li>
+          </ol>
+        </div>
+        <div class="block">
+          <div class="c-head"><p class="c-title">Options</p><span class="tag">03</span></div>
+          <div class="options">
+            <label class="tip opt-card" for="opt-default">
+              <input type="checkbox" id="opt-default">
+              <span><b>Name the obvious move first</b><span class="opt-state" id="opt-state">Off</span><br>Adds a line to every card you copy, asking the AI to state the predictable answer before it avoids it. Naming the cliché pushes it further away.</span>
+            </label>
+            <p class="tip" id="left-last"><b>Chat won't budge?</b> Ask for a three-line summary, start a new chat with it, and play the card there. A fresh chat has no momentum to fight.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="tablepane">
+    <div class="table">
+      <div>
+        <div class="choose"><p class="label" id="choose">Where are you in the session?</p><span class="tag">01 · Choose one</span></div>
+        <fieldset class="decks" aria-labelledby="choose">
+          <legend>Choose a deck</legend>
+          <div class="deck">
+            <input type="radio" name="deck" id="deck-open" value="open" checked>
+            <label for="deck-open">
+              <span class="d-title">Opener</span>
+              <span class="d-sel"><span class="box"></span></span>
+              <span class="d-count">33</span>
+              <span class="d-when">Starting a new chat and want it to begin somewhere unexpected</span>
+            </label>
+          </div>
+          <div class="deck">
+            <input type="radio" name="deck" id="deck-mid" value="mid">
+            <label for="deck-mid">
+              <span class="d-title">Mid-session</span>
+              <span class="d-sel"><span class="box"></span></span>
+              <span class="d-count">33</span>
+              <span class="d-when">Already talking, and the ideas have started agreeing with each other</span>
+            </label>
+          </div>
+        </fieldset>
+        <p class="d-selected" id="d-selected"></p>
+      </div>
+
+      <div class="card-slot">
+        <article class="card" id="card" aria-live="polite">
+          <div class="card-top"><span class="card-kind" id="c-kind"></span><span class="tag" id="c-num"></span></div>
+          <p class="card-text" id="c-text">Give me twelve answers. Discard the first six. Develop the ninth.</p>
+          <div class="card-foot"><p class="kv"><span class="k">Instruction:</span>Copy and paste into your chat</p><span class="tag" id="c-deck"></span></div>
+        </article>
+        <p class="touchhint">Swipe the card left for the next one, right to go back.</p>
+      </div>
+
+      <div class="controls">
+        <div class="progress"><div class="dots" id="dots" aria-hidden="true"></div><span class="count" id="deck-status"></span></div>
+        <div class="actions" id="right-last">
+          <button class="btn" id="prev" type="button" title="Previous card">← Back</button>
+          <button class="btn primary" id="draw" type="button">Draw next card</button>
+          <button class="btn" id="copy" type="button">Copy</button>
+          <button class="btn text" id="reshuffle" type="button">Reshuffle</button>
+          <span class="kbd"><span>Space</span> draw <span>←</span> back <span>C</span> copy</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="scrim" id="about" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="dialog-head"><h2 id="about-title">The method</h2><button class="close" id="close-about" type="button">Close</button></div>
+    <div class="dialog-body">
+      <section>
+        <p class="label">The original deck</p>
+        <p>In 1975 the musician Brian Eno and the painter Peter Schmidt published Oblique Strategies, a box of cards for moments when creative work stalls. You drew one at random and followed it, however odd it seemed. The instructions were deliberately sideways: they didn't tell you what to make, they changed how you were looking at it.</p>
+        <p>The deck worked because habits are invisible from the inside. A random outside instruction breaks the pattern you didn't know you were in.</p>
+      </section>
+      <section>
+        <p class="label">Why AI needs its own version</p>
+        <p>AI chat models have a habit of their own, and it's a strong one. They generate the most probable next words, so their default answer is the middle of everything they've seen. Ask for something creative and you get the average of creativity.</p>
+        <p>Two things make it worse. Vague nudges like "be more original" get interpreted in the most predictable way, so they barely help. And the longer a chat runs, the more the model follows its own earlier replies, so ideas start agreeing with each other.</p>
+        <p>Eno's cards rely on a human filling an ambiguous instruction with something personal. A model fills ambiguity with the obvious. So these cards are more concrete: constraints, inversions, deletions and changes of viewpoint that force the model off its default path.</p>
+      </section>
+      <section>
+        <p class="label">Which deck, when</p>
+        <div class="when-grid">
+          <div><b>Opener</b>Use at the start of a chat, pasted after you describe your task. Best when you want range: early ideas, naming, planning, problem-solving, anything where the first idea is rarely the best one.</div>
+          <div><b>Mid-session</b>Use when a chat has gone flat. The signs: the same three ideas keep coming back in new wording, answers get longer but not different, the model agrees with everything, or you're editing words rather than ideas.</div>
+        </div>
+      </section>
+      <section>
+        <p class="label">When not to use it</p>
+        <ul>
+          <li>When you need accuracy: facts, figures, code, legal or medical detail.</li>
+          <li>When you're converging. Once you've picked a direction, refining it is a different job.</li>
+          <li>When the task is fixed and the work is execution, not invention.</li>
+        </ul>
+      </section>
+      <section>
+        <p class="label">Why draw at random</p>
+        <p>If you choose the card, you'll choose the one that suits the direction you were already heading in, which is the habit the deck exists to break. Take what comes. If it misses, draw again; a miss still tells you something about the problem.</p>
+      </section>
+      <section>
+        <p class="label">Example</p>
+        <div class="ex">
+          <div class="line"><span class="who">Your task</span><span>Ideas to get more people into the office on Fridays.</span></div>
+          <div class="line"><span class="who">Card played</span><span class="played">Treat the task as a symptom. Diagnose the underlying condition and solve that instead.</span></div>
+          <div class="line"><span class="who">What changes</span><span>The model stops listing perks and starts asking why people avoid Fridays in the office at all, which is where the more interesting answer is.</span></div>
+        </div>
+      </section>
+      <section>
+        <p class="label">How this deck was made</p>
+        <p>Oblique Sessions was directed by a person and built with five AI models, using the same idea the cards rest on: one voice on its own drifts towards the obvious, so bring in others.</p>
+        <ul>
+          <li><b>Drafted with one model.</b> The 66 cards and this app were developed in conversation with Claude, over many rounds of edits.</li>
+          <li><b>Reviewed by four more.</b> Every card went to four other models with the same brief: keep, revise or cut, with a reason for each.</li>
+          <li><b>Consolidated.</b> The four reviews were merged into one table showing where the models agreed and where they split.</li>
+          <li><b>Decided by a person.</b> Cards most reviewers flagged were rewritten, near-duplicates were replaced, and split verdicts were settled by judgement. 24 of the 66 cards changed.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const OPEN = [
+  "List twelve answers, one line each. Ignore the first six. Develop the ninth.",
+  "Before answering, list what a typical response would contain. Then use none of it.",
+  "Treat the task as a symptom. Diagnose the underlying condition and solve that instead.",
+  "Solve this for the least likely audience in 2030. Bring one idea back to the real one.",
+  "Give me two incompatible ways to tackle the task. Keep them at war. Don't merge them.",
+  "Find the constraint nobody stated, then break it.",
+  "Answer as if this problem belonged to a culture that never invented the screen.",
+  "What is the most boring possible solution? Make it remarkable without changing what it is.",
+  "Imagine this has already succeeded. Work backwards and tell me what had to be true.",
+  "Name three adjacent fields that have already solved this problem in disguise. Borrow from the strangest.",
+  "Rewrite the task as my fiercest competitor would in 2033. Answer their version instead of mine.",
+  "Pick a material: rust, felt, ice or gossip. Let it dictate every decision.",
+  "Solve it using nothing invented after 1900.",
+  "State the opposite of the goal. Find a route where chasing it gets us there anyway.",
+  "Imagine this already exists and failed badly. Write the post-mortem, then design around it.",
+  "Answer in the voice of the thing being made, not the people making it.",
+  "Give me the version that would take a hundred years to finish.",
+  "Fit this on a postage stamp. Then on a city block. Show both.",
+  "Borrow the structure of a sport, a cult or a bus timetable. Apply it here.",
+  "Explain the task to someone from 1850. Solve only what survives the translation.",
+  "Assume the audience is hostile. Design for what they'd secretly enjoy.",
+  "Take one noun each from cooking, geology and law. Force all three into the answer.",
+  "Propose something that only works if it's free. Then something that only works if it costs a fortune.",
+  "Spot what a future anthropologist would find bizarre about how people usually tackle the task. Solve it without that habit.",
+  "Pick one specific person, not an audience. Tell me who, then design it for them.",
+  "List ten assumptions in this task. Overturn the third and the seventh.",
+  "Make the smallest possible version that still changes something.",
+  "Tell me the question I should have asked instead of the one I did. Then answer it.",
+  "What would this be if it were a place you could visit? Walk me through it.",
+  "Give the answer a rule-breaker would give, then make it work within the rules.",
+  "List what this needs to do, as verbs only. Build an idea from the strangest verb.",
+  "Find the version a child would invent, then the version a lawyer would. Merge them.",
+  "Invent a pointless rule for this task. Solve it while obeying the rule exactly."
+];
+const MID = [
+  "Assume everything we've agreed is wrong. Argue the opposite with full conviction.",
+  "Find the weakest idea in this conversation and make it the centre.",
+  "Remove the main ingredient of the current idea. Make something from what's left.",
+  "Name what this chat has been avoiding. Put it at the centre and give three ways forward.",
+  "Recombine only material already in this chat. No new ideas allowed.",
+  "Translate the current idea into a recipe, a law or a ritual.",
+  "Make the current idea deliberately worse in one specific way. Then show the unexpected advantage that creates.",
+  "Who loses if this works? Name them and build one thing that gives them something back.",
+  "Ask me three questions you suspect I'd rather not answer.",
+  "Write the version too bold to get signed off. Then keep the best of it.",
+  "Halve the budget and double the timeline. Rewrite the current idea for those conditions.",
+  "What's the awkward truth about this idea that nobody has said yet? Say it.",
+  "Name the cliché we've been circling. Ban it, then give me the next idea without it.",
+  "Zoom out until this is a footnote. Zoom in until it's the whole world. Report from both.",
+  "Ignore your last three answers. Start again from the original task.",
+  "Summarise where we are in one sentence. Now argue that sentence is the problem.",
+  "Score every idea in this chat for usefulness and strangeness. Rank them, then build the winner.",
+  "What would a sceptical critic say about this conversation so far? Then revise the idea to answer them.",
+  "Move the current idea into a different category: document to object, object to event, event to place. Present the new version.",
+  "Go back to the first idea we dismissed. Rebuild it so it survives the reason we dropped it.",
+  "Remove every adjective from the current concept. Rewrite it with what's left.",
+  "Introduce a disaster. Rebuild from there.",
+  "Make the favourite idea so far appeal to far fewer people. Present that narrower version and name who it's for.",
+  "Describe this from the point of view of the least important person in it.",
+  "Shrink the idea to one gesture. Then build back up from the gesture.",
+  "Name what you've been assuming I want. Give me the version that ignores it.",
+  "Combine the two ideas from this chat that least belong together.",
+  "Stop refining. Give me three completely different directions, one sentence each.",
+  "What would make this impossible to repeat? Build that in.",
+  "Add a constraint that feels unfair, not just less time or money. Work within it.",
+  "Retell the current idea as a folk tale. What does the story reveal that the plan hides?",
+  "Name one decision we're treating as settled that isn't. Reopen it and change the plan.",
+  "Make it quieter. Then make it louder. Keep whichever is less expected."
+];
+const CARDS = [
+  ...OPEN.map((text, i) => ({ kind: "open", n: i + 1, text })),
+  ...MID.map((text, i) => ({ kind: "mid", n: i + 1, text }))
+];
+const LABEL = { open: "Opener", mid: "Mid-session" };
+const DECK_NAME = { open: "Opener deck", mid: "Mid-session deck" };
+const DECK_WHEN = { open: "Opener: for starting a new chat.", mid: "Mid-session: for when the ideas have gone flat." };
+const DEFAULT_LINE = "Before you answer, name the obvious move here in one line, then avoid it.";
+
+let mode = "open", deck = [], current = null;
+let history = [], pos = 0; // history[0] is the latest draw; pos is how far back we're viewing
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+
+const pool = () => CARDS.filter(c => c.kind === mode);
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function newDeck() {
+  deck = shuffle(pool().slice());
+  if (current && deck.length > 1 && deck[deck.length - 1] === current) deck.unshift(deck.pop());
+}
+
+function show(card, animate) {
+  current = card;
+  $("c-kind").textContent = LABEL[card.kind] + "\nCard " + pad(card.n);
+  $("c-num").textContent = pad(card.n) + " / 33";
+  $("c-text").textContent = card.text;
+  $("c-deck").textContent = pos > 0 ? pos + " back" : DECK_NAME[mode];
+  const el = $("card");
+  if (animate) { el.classList.remove("deal"); void el.offsetWidth; el.classList.add("deal"); }
+  $("prev").disabled = pos >= history.length - 1;
+  updateStatus();
+}
+
+function draw() {
+  let reshuffled = false;
+  if (!deck.length) { newDeck(); reshuffled = true; }
+  const card = deck.pop();
+  history.unshift(card); pos = 0;
+  show(card, true);
+  if (reshuffled && history.length > 1) toast("Deck finished. Reshuffled");
+}
+function prev() {
+  if (pos >= history.length - 1) return;
+  pos++; show(history[pos], true);
+}
+
+function updateStatus() {
+  const total = pool().length, drawn = total - deck.length;
+  const dots = $("dots");
+  if (dots.children.length !== total) { dots.textContent = ""; for (let i = 0; i < total; i++) dots.appendChild(document.createElement("i")); }
+  [...dots.children].forEach((d, i) => d.classList.toggle("on", i < drawn));
+  $("deck-status").textContent = pad(drawn) + " / " + total + " drawn";
+}
+
+function setMode(m) {
+  mode = m;
+  $("d-selected").textContent = DECK_WHEN[m];
+  try { localStorage.setItem("op-mode", m); } catch (e) {}
+  history = []; pos = 0;
+  newDeck(); draw();
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function copy() {
+  if (!current) return;
+  const text = $("opt-default").checked ? current.text + "\n\n" + DEFAULT_LINE : current.text;
+  const fallback = () => {
+    const r = document.createRange(); r.selectNodeContents($("c-text"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    toast("Card text selected. Press Ctrl+C or Cmd+C to copy");
+  };
+  try { navigator.clipboard.writeText(text).then(() => { toast("Copied"); flashCopied(); }, fallback); }
+  catch (e) { fallback(); }
+}
+
+$("draw").addEventListener("click", draw);
+$("prev").addEventListener("click", prev);
+$("copy").addEventListener("click", copy);
+$("reshuffle").addEventListener("click", () => { newDeck(); updateStatus(); toast("Deck reshuffled"); });
+$("mtoggle").addEventListener("click", () => {
+  const open = $("method").classList.toggle("open");
+  $("mtoggle").setAttribute("aria-expanded", String(open));
+  $("mtoggle").textContent = open ? "Hide" : "How it works";
+});
+document.querySelectorAll('input[name="deck"]').forEach(r => r.addEventListener("change", () => setMode(r.value)));
+// Option state label
+$("opt-default").addEventListener("change", e => { $("opt-state").textContent = e.target.checked ? "On" : "Off"; });
+
+// Explainer dialog
+let lastFocus = null;
+function openAbout() { lastFocus = document.activeElement; $("about").hidden = false; $("close-about").focus(); }
+function closeAbout() { $("about").hidden = true; if (lastFocus) lastFocus.focus(); }
+$("open-about").addEventListener("click", openAbout);
+$("open-about-2").addEventListener("click", openAbout);
+$("close-about").addEventListener("click", closeAbout);
+$("about").addEventListener("click", e => { if (e.target === $("about")) closeAbout(); });
+document.addEventListener("keydown", e => {
+  if ($("about").hidden) return;
+  if (e.key === "Escape") { closeAbout(); return; }
+  if (e.key === "Tab") {
+    const f = [...$("about").querySelectorAll("button, a[href]")];
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+}, true);
+
+document.addEventListener("keydown", e => {
+  if (!$("about").hidden) return;
+  if (e.target.closest("input, textarea, select")) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.code === "Space" && !e.target.closest("button, a")) { e.preventDefault(); draw(); }
+  else if (e.key === "ArrowLeft") prev();
+  else if (e.key === "c" || e.key === "C") copy();
+});
+
+// Level the bottom of the left column with the bottom of the controls on the right
+// Both columns share one bottom line, and the whole composition is centred so the top and bottom margins are equal
+function level() {
+  const left = $("method"), right = document.querySelector(".tablepane"), table = document.querySelector(".table");
+  for (const p of [left, right]) { p.style.paddingTop = ""; p.style.paddingBottom = ""; }
+  if (innerWidth < 900) return;
+  const H = left.clientHeight;
+  const leftH = document.querySelector(".method-inner").offsetHeight;
+  const rightH = table.lastElementChild.getBoundingClientRect().bottom - table.firstElementChild.getBoundingClientRect().top;
+  const gap = Math.max(20, Math.floor((H - Math.max(leftH, rightH)) / 2));
+  for (const p of [left, right]) { p.style.paddingTop = gap + "px"; p.style.paddingBottom = gap + "px"; }
+}
+addEventListener("resize", level);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(level);
+if ("ResizeObserver" in window) new ResizeObserver(level).observe(document.querySelector(".table"));
+
+let copiedTimer;
+function flashCopied() {
+  const b = $("copy"); b.textContent = "Copied";
+  clearTimeout(copiedTimer); copiedTimer = setTimeout(() => { b.textContent = "Copy"; }, 1400);
+}
+
+// Swipe the card: left for the next card, right to go back
+let tx = null, ty = null;
+$("card").addEventListener("touchstart", e => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+$("card").addEventListener("touchend", e => {
+  if (tx === null) return;
+  const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+  tx = ty = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { dx < 0 ? draw() : prev(); }
+}, { passive: true });
+
+// Light / dark, chosen by the viewer and remembered
+function setLook(look) {
+  document.documentElement.dataset.look = look;
+  $("look").setAttribute("aria-pressed", String(look === "dark"));
+  $("look-label").textContent = look === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  $("look").title = look === "dark" ? "Light mode" : "Dark mode";
+  try { localStorage.setItem("os-look", look); } catch (e) {}
+}
+let look = null;
+try { look = localStorage.getItem("os-look"); } catch (e) {}
+if (look !== "dark" && look !== "light") look = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+setLook(look);
+$("look").addEventListener("click", () => setLook(document.documentElement.dataset.look === "dark" ? "light" : "dark"));
+
+let saved = "open";
+try { saved = localStorage.getItem("op-mode") || "open"; } catch (e) {}
+if (!["open", "mid"].includes(saved)) saved = "open";
+const radio = $("deck-" + saved); if (radio) radio.checked = true;
+setMode(saved);
+</script>
+
+</body>
+</html>
