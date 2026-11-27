@@ -120,8 +120,9 @@ svg.g { display: none; }
 .box { width: 10px; height: 10px; border: 1px solid var(--ink); display: inline-block; }
 .d-when { grid-column: 1 / -1; align-self: end; margin-top: 14px; font-size: 0.75rem; line-height: 1.35; max-width: 34ch; }
 .d-when::before { content: "Use when:"; display: block; color: var(--mute); }
-.deck input:checked + label { background: var(--wash); }
-.deck input:checked + label .box { background: var(--ink); }
+.deck input:checked + label, .deck input:checked + label:hover { background: var(--ink); color: var(--paper); }
+.deck input:checked + label .box { background: var(--paper); border-color: var(--paper); }
+.deck input:checked + label .d-sel, .deck input:checked + label .d-when::before { color: color-mix(in srgb, var(--paper) 62%, var(--ink)); }
 .deck input:checked + label .d-sel::before { content: "Selected"; }
 .deck input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: -4px; }
 .d-selected { display: none; }
@@ -130,11 +131,13 @@ svg.g { display: none; }
 .card {
   width: min(100%, max(360px, calc((100vh - 330px) * 7 / 4.2)));
   aspect-ratio: 7 / 4.2;
-  border: 1px solid var(--ink); background: var(--paper);
+  border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
   padding: 10px 12px 11px;
   display: grid; grid-template-rows: auto 1fr auto; gap: 12px;
   container-type: inline-size;
 }
+.card .tag, .card .kv .k { color: color-mix(in srgb, var(--paper) 58%, var(--ink)); }
+.card ::selection { background: var(--paper); color: var(--ink); }
 .card-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
 .card-kind { font-size: 0.9375rem; line-height: 1.25; white-space: pre-line; }
 .card-text { align-self: center; margin: 0; padding: 0 clamp(0px, 3cqw, 28px); font-weight: 400; font-size: clamp(1.25rem, 5.2cqw, 2.9rem); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; max-width: 21ch; min-width: 0; }
